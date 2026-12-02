@@ -40,6 +40,11 @@ export default function ContactForm({ email }: ContactFormProps) {
     return newErrors;
   }
 
+  function clearError(field: keyof Errors) {
+    setErrors((prev) => ({ ...prev, [field]: undefined }));
+    setSubmitted(false);
+  }
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -71,7 +76,10 @@ export default function ContactForm({ email }: ContactFormProps) {
           type="text"
           className={`${styles.input} ${errors.name ? styles.inputError : ""}`}
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value);
+            clearError("name");
+          }}
           placeholder="Your name"
           aria-invalid={errors.name ? "true" : "false"}
         />
@@ -87,7 +95,10 @@ export default function ContactForm({ email }: ContactFormProps) {
           type="email"
           className={`${styles.input} ${errors.email ? styles.inputError : ""}`}
           value={senderEmail}
-          onChange={(e) => setSenderEmail(e.target.value)}
+          onChange={(e) => {
+            setSenderEmail(e.target.value);
+            clearError("email");
+          }}
           placeholder="you@example.com"
           aria-invalid={errors.email ? "true" : "false"}
         />
@@ -105,7 +116,10 @@ export default function ContactForm({ email }: ContactFormProps) {
             errors.message ? styles.inputError : ""
           }`}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            clearError("message");
+          }}
           placeholder="Write your message here"
           aria-invalid={errors.message ? "true" : "false"}
         />
